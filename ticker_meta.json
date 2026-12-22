@@ -1,4 +1,9 @@
 {
+ "AEMK": {
+  "id": 116,
+  "name": "Andijonyog'moy",
+  "sector": "Sanoat"
+ },
  "AGBA": {
   "id": 98,
   "name": "Agrobank",
@@ -89,6 +94,11 @@
   "name": "Boshtransloyiha AJ",
   "sector": "Sanoat"
  },
+ "BUPD": {
+  "id": 29,
+  "name": "Buxoroparranda",
+  "sector": "Qishloq xo`jaligi"
+ },
  "CBSK": {
   "id": 61,
   "name": "Chilonzor buyum savdo kompleksi",
@@ -154,6 +164,16 @@
   "name": "Ipoteka-bank ATIB",
   "sector": "Moliyaviy xizmatlar"
  },
+ "IQMK": {
+  "id": 176,
+  "name": "O'zIQMK",
+  "sector": ""
+ },
+ "JASM": {
+  "id": 104,
+  "name": "JSM",
+  "sector": "Boshqalar"
+ },
  "KASU": {
   "id": 91,
   "name": "Kapital sug'urta AJ",
@@ -163,6 +183,11 @@
   "id": 41,
   "name": "Kapital sug'urta AJ",
   "sector": "Sug'urta sohasi"
+ },
+ "KAYMP": {
+  "id": 37,
+  "name": "Kattaqo'rg'on yog'-moy",
+  "sector": "Boshqalar"
  },
  "KFSK": {
   "id": 421,
@@ -223,6 +248,11 @@
   "id": 75,
   "name": "Neft ta'minot",
   "sector": "Energetika"
+ },
+ "NGQT": {
+  "id": 171,
+  "name": "NGQT",
+  "sector": ""
  },
  "OABK": {
   "id": 114,
@@ -404,6 +434,11 @@
   "name": "Surxon parmalash ishlari AJ",
   "sector": "Sanoat"
  },
+ "TAPA": {
+  "id": 172,
+  "name": "Taminotchi-Paxta",
+  "sector": ""
+ },
  "TGPG": {
   "id": 170,
   "name": "Tashgiprogor AJ",
@@ -444,6 +479,11 @@
   "name": "Urganch yog'-moy AJ",
   "sector": "Boshqalar"
  },
+ "UNGI": {
+  "id": 60,
+  "name": "O'zneftgazinformatika",
+  "sector": "Boshqalar"
+ },
  "UNVB": {
   "id": 87,
   "name": "Universal bank",
@@ -463,6 +503,11 @@
   "id": 100,
   "name": "O'zbekiston pochtasi AJ",
   "sector": "Aloqa va AT"
+ },
+ "UPOSP": {
+  "id": 178,
+  "name": "O'zbekiston pochtasi AJ",
+  "sector": ""
  },
  "UQEQ": {
   "id": 9,
@@ -508,6 +553,16 @@
   "id": 55,
   "name": "O'zagrolizing AJ",
   "sector": "Boshqalar"
+ },
+ "UZET": {
+  "id": 28,
+  "name": "O'zElektroterm AJ",
+  "sector": ""
+ },
+ "UZETP": {
+  "id": 113,
+  "name": "O'zElektroterm AJ",
+  "sector": ""
  },
  "UZGF": {
   "id": 173,
@@ -605,7 +660,7 @@
   "sector": "Aloqa va AT"
  },
  "_scan": {
-  "date": "2026-12-15",
+  "date": "2026-12-22",
   "missing": [
    "NGQS"
   ]
