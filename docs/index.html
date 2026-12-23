@@ -113,7 +113,7 @@ function toggleFav(t){const f=favs(),i=f.indexOf(t);i<0?f.push(t):f.splice(i,1);
 function plOf(x){const h=pfs()[x.t];if(!h||!h.qty||!h.buy)return null;const cost=h.buy*h.qty,val=x.last*h.qty;return{cost,val,pl:val-cost,pct:(val/cost-1)*100}}
 const sg=n=>(n>0?"+":"")+f2(n);
 function buildStats(){
-  const d=D,it=d.items,fu=it.filter(x=>x.cross==="up"&&x.ago<=FRESH).length,fd=it.filter(x=>x.cross==="down"&&x.ago<=FRESH).length,ix=M.idx,ret=ix[ix.length-1]-ix[0];
+  const d=D,it=d.items,fu=it.filter(x=>x.cross==="up"&&x.ago<=FRESH&&!x.old).length,fd=it.filter(x=>x.cross==="down"&&x.ago<=FRESH&&!x.old).length,ix=M.idx,ret=ix[ix.length-1]-ix[0];
   const cards=[[sg(ret)+"%",`UZSE indeksi · ${ix.length} kun`,ret>=0?"up":"dn",ix],[it.filter(x=>x.above).length,`EMA${d.short} > EMA${d.long}`,"up",M.br],[fu,`yangi ▲ (${FRESH} shamgacha)`,"up",M.ups.slice(-30)],[fd,`yangi ▼ (${FRESH} shamgacha)`,"dn",M.dns.slice(-30)]];
   const ps=it.map(plOf).filter(Boolean);
   if(ps.length){const cost=ps.reduce((a,p)=>a+p.cost,0),pl=ps.reduce((a,p)=>a+p.pl,0);cards.push([sg(pl/cost*100)+"%",`💼 Portfel P/L · ${sg(pl)} soʻm`,pl>=0?"up":"dn",null])}
@@ -158,7 +158,7 @@ function init(d){
   $("#seg").innerHTML=FILTERS.map(([k,l])=>`<button data-k="${k}" class="${k===filt?"on":""}">${l}</button>`).join("");
   $("#seg").onclick=e=>{const k=e.target.dataset.k;if(k)setFilt(k)};
   $("#q").oninput=render;$("#sort").onchange=render;
-  const seen=store.get("seen",{}),nw=it.filter(x=>x.cross&&x.ago<=FRESH&&seen[x.t]!==x.cross+x.cross_date);
+  const seen=store.get("seen",{}),nw=it.filter(x=>x.cross&&x.ago<=FRESH&&!x.old&&seen[x.t]!==x.cross+x.cross_date);
   if(nw.length){const b=$("#banner");b.style.display="block";b.innerHTML="🔔 Oxirgi tashrifingizdan beri yangi cross: "+nw.map(x=>`<b class="${x.cross==="up"?"up":"dn"}">${x.t} ${x.cross==="up"?"▲":"▼"}</b>`).join(", ");}
   it.forEach(x=>{if(x.cross)seen[x.t]=x.cross+x.cross_date});store.set("seen",seen);
   if(!window._h&&location.hash.length>1){window._h=1;const hx=it.find(i=>i.t===decodeURIComponent(location.hash.slice(1)).toUpperCase());if(hx)openM(hx)}   // #KVTS — aksiyani darrov ochadi
@@ -167,7 +167,7 @@ function init(d){
 function pass(x){
   const q=$("#q").value.trim().toLowerCase();
   if(q&&!(x.t.toLowerCase().includes(q)||(x.name||"").toLowerCase().includes(q)))return false;
-  return filt==="all"||(filt==="fresh"&&x.cross&&x.ago<=FRESH)||(filt==="up"&&x.cross==="up"&&x.ago<=FRESH)||(filt==="down"&&x.cross==="down"&&x.ago<=FRESH)||(filt==="above"&&x.above)||(filt==="below"&&!x.above)||(filt==="fav"&&favs().includes(x.t))||(filt==="pf"&&!!plOf(x))}
+  return filt==="all"||(filt==="fresh"&&x.cross&&x.ago<=FRESH&&!x.old)||(filt==="up"&&x.cross==="up"&&x.ago<=FRESH&&!x.old)||(filt==="down"&&x.cross==="down"&&x.ago<=FRESH&&!x.old)||(filt==="above"&&x.above)||(filt==="below"&&!x.above)||(filt==="fav"&&favs().includes(x.t))||(filt==="pf"&&!!plOf(x))}
 
 function spark(x,n=50){
   const c=x.c.slice(-n),s=x.s.slice(-n),l=x.l.slice(-n),all=c.concat(s,l),mn=Math.min(...all),mx=Math.max(...all),W=110,H=30,k=mx-mn||1;
@@ -178,7 +178,7 @@ function render(){
   const so=$("#sort").value;let a=D.items.filter(pass);
   const fr=x=>x.cross?x.ago:1e9,fv=favs();
   a.sort((p,q)=>so==="tk"?p.t.localeCompare(q.t):so==="chg"?q.chg-p.chg:so==="chga"?p.chg-q.chg:so==="price"?q.last-p.last:fr(p)-fr(q)||p.t.localeCompare(q.t));
-  $("#tb").innerHTML=a.map(x=>{const fresh=x.cross&&x.ago<=FRESH;
+  $("#tb").innerHTML=a.map(x=>{const fresh=x.cross&&x.ago<=FRESH&&!x.old;
     return`<tr class="${fresh?"fresh":""}" data-t="${x.t}"><td><div class="tk"><span class="star ${fv.includes(x.t)?"on":""}" data-s="${x.t}">${fv.includes(x.t)?"★":"☆"}</span><span class="av">${x.t.slice(0,2)}</span>${x.t}${x.stale?' <span class="mut" title="eski maʼlumot">⏳</span>':""}</div><div class="nm">${x.name||""}</div></td>
     <td>${f2(x.last)}${(()=>{const p=plOf(x);return p?`<div class="${p.pl>=0?"up":"dn"}" style="font-size:12px">${sg(p.pct)}%</div>`:""})()}</td><td class="${x.chg>=0?"up":"dn"}">${x.chg>0?"+":""}${x.chg.toFixed(2)}%</td><td class="hide-s">${spark(x)}</td>
     <td><span class="badge ${x.above?"up":"dn"}">${x.above?"▲ yuqorida":"▼ pastda"}</span></td>
