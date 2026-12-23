@@ -69,6 +69,11 @@
   "name": "Biokimyo AJ",
   "sector": "Sanoat"
  },
+ "BMKB": {
+  "id": 533,
+  "name": "Bosh maxsus konstruktor byurosi-Agromash",
+  "sector": ""
+ },
  "BNGP": {
   "id": 84,
   "name": "Buxoroneftgazparmalash AJ",
@@ -108,6 +113,11 @@
   "id": 79,
   "name": "DORI-DARMON AK",
   "sector": "Boshqalar"
+ },
+ "EQQU": {
+  "id": 734,
+  "name": "Elektrqishloqqurilish",
+  "sector": ""
  },
  "FAYM": {
   "id": 4,
@@ -154,6 +164,11 @@
   "name": "AITB Ipak Yo'li",
   "sector": "Moliyaviy xizmatlar"
  },
+ "IPPT": {
+  "id": 467,
+  "name": "Kasbi paxta tozalash",
+  "sector": ""
+ },
  "IPTB": {
   "id": 103,
   "name": "Ipoteka-bank ATIB",
@@ -173,6 +188,11 @@
   "id": 104,
   "name": "JSM",
   "sector": "Boshqalar"
+ },
+ "JIPL": {
+  "id": 413,
+  "name": "Jizzax plastmassa",
+  "sector": ""
  },
  "KASU": {
   "id": 91,
@@ -249,6 +269,11 @@
   "name": "Neft ta'minot",
   "sector": "Energetika"
  },
+ "NGQS": {
+  "id": 577,
+  "name": "Neft va gaz quduqlarini sinash",
+  "sector": "Sanoat"
+ },
  "NGQT": {
   "id": 171,
   "name": "NGQT",
@@ -258,6 +283,41 @@
   "id": 114,
   "name": "Andijon biokimyo zavodi AJ",
   "sector": "Sanoat"
+ },
+ "OADD": {
+  "id": 529,
+  "name": "Andijon dori-darmon",
+  "sector": ""
+ },
+ "OADDP": {
+  "id": 606,
+  "name": "Andijon dori-darmon",
+  "sector": ""
+ },
+ "OAIS": {
+  "id": 603,
+  "name": "Agro invest sug'urta",
+  "sector": ""
+ },
+ "OAKB": {
+  "id": 604,
+  "name": "Aksiyadorlik jamiyat shaklidagi Andijonkabel o'zbek-rossiya qo'shma korxonasi",
+  "sector": ""
+ },
+ "OAKD": {
+  "id": 608,
+  "name": "Asaka don mahsulotlari",
+  "sector": ""
+ },
+ "OAKY": {
+  "id": 474,
+  "name": "Asaka yog'",
+  "sector": ""
+ },
+ "OALG": {
+  "id": 532,
+  "name": "Alliance-Leasing",
+  "sector": ""
  },
  "OATSP": {
   "id": 88,
@@ -274,19 +334,334 @@
   "name": "Buxoroneftgazavtonaql AJ",
   "sector": "Energetika"
  },
+ "OBDD": {
+  "id": 733,
+  "name": "Bag'doddonmahsulotlari",
+  "sector": ""
+ },
+ "OBGS": {
+  "id": 465,
+  "name": "\"BGSQ\" AJ",
+  "sector": ""
+ },
+ "OBHE": {
+  "id": 616,
+  "name": "Buxoro hududiy elektr tarmoqlari korxonasi",
+  "sector": ""
+ },
+ "OBHEP": {
+  "id": 617,
+  "name": "Buxoro hududiy elektr tarmoqlari korxonasi",
+  "sector": ""
+ },
+ "OBKH": {
+  "id": 573,
+  "name": "Buxoro viloyat Agrokimyohimoya",
+  "sector": ""
+ },
+ "OBMZP": {
+  "id": 476,
+  "name": "Buxoro ta'mirlash mexanika zavodi",
+  "sector": ""
+ },
+ "OBPS": {
+  "id": 611,
+  "name": "Baxt paxta tozalash",
+  "sector": ""
+ },
+ "OBPT": {
+  "id": 475,
+  "name": "Boyovut paxta tozalash",
+  "sector": ""
+ },
+ "OBRK": {
+  "id": 463,
+  "name": "Baraka IF AJ",
+  "sector": ""
+ },
+ "OBSSP": {
+  "id": 615,
+  "name": "Buxoro go'sht-sut savdo aksiyadorlik jamiyati ulgurji hududiy baza",
+  "sector": ""
+ },
+ "OBSZ": {
+  "id": 470,
+  "name": "Bektemir-spirt eksperimental zavodi",
+  "sector": ""
+ },
+ "OBXP": {
+  "id": 619,
+  "name": "Buxoro paxta",
+  "sector": ""
+ },
+ "OCTZ": {
+  "id": 622,
+  "name": "Chirchiq transformator zavodi",
+  "sector": ""
+ },
+ "OCTZP": {
+  "id": 623,
+  "name": "Chirchiq transformator zavodi",
+  "sector": ""
+ },
+ "ODDS": {
+  "id": 627,
+  "name": "Do'stlik don mahsulotlari",
+  "sector": ""
+ },
+ "ODKT": {
+  "id": 626,
+  "name": "Deutsche Kabel AG Taschkent aksiyadorlik jamiyati shaklidagi qo'shma korxonasi",
+  "sector": ""
+ },
+ "ODMP": {
+  "id": 477,
+  "name": "Daromad Plus investisiya",
+  "sector": ""
+ },
+ "ODPX": {
+  "id": 478,
+  "name": "Do'stlik paxta tozalash",
+  "sector": ""
+ },
+ "ODTK": {
+  "id": 628,
+  "name": "DO'STLIK xususiylashtirish investitiya fondi",
+  "sector": ""
+ },
+ "ODVK": {
+  "id": 630,
+  "name": "DONOLIK VA KELAJAK aksiyadorlik jamiyati investisiya fondi",
+  "sector": ""
+ },
+ "ODXR": {
+  "id": 629,
+  "name": "Don xalq rizqi",
+  "sector": ""
+ },
+ "OEIG": {
+  "id": 461,
+  "name": "O'zenergoinjiniring",
+  "sector": "Energetika"
+ },
+ "OELG": {
+  "id": 631,
+  "name": "Elektrogaz",
+  "sector": ""
+ },
+ "OELS": {
+  "id": 479,
+  "name": "Elsis-savdo",
+  "sector": ""
+ },
+ "OEPR": {
+  "id": 657,
+  "name": "O'zelektroapparat-Electroshield",
+  "sector": ""
+ },
+ "OEPZ": {
+  "id": 554,
+  "name": "O’zbekekspertiza",
+  "sector": "Boshqalar"
+ },
+ "OETLP": {
+  "id": 456,
+  "name": "O'zenergota'minlash",
+  "sector": ""
+ },
+ "OETQ": {
+  "id": 632,
+  "name": "Elektrtarmoqqurilish",
+  "sector": ""
+ },
+ "OETR": {
+  "id": 560,
+  "name": "O'zbekenergota'mir aksiyadorlik jamiyati",
+  "sector": ""
+ },
+ "OETRP": {
+  "id": 561,
+  "name": "O'zbekenergota'mir aksiyadorlik jamiyati",
+  "sector": ""
+ },
+ "OFDB": {
+  "id": 481,
+  "name": "Farhod dehqon bozori",
+  "sector": ""
+ },
+ "OFDD": {
+  "id": 480,
+  "name": "Farg'ona dori-darmon",
+  "sector": ""
+ },
+ "OFKN": {
+  "id": 466,
+  "name": "Foykon",
+  "sector": ""
+ },
+ "OFPS": {
+  "id": 634,
+  "name": "Farg'ona viloyat Paxtasanoat hududiy aksiyadorlik birlashmasi",
+  "sector": ""
+ },
+ "OGEQP": {
+  "id": 556,
+  "name": "O'zbekgidroenergoqurilish",
+  "sector": ""
+ },
+ "OGEY": {
+  "id": 482,
+  "name": "Guliston Ekstrakt-Yog'",
+  "sector": ""
+ },
+ "OGON": {
+  "id": 539,
+  "name": "Aksiyadorlik jamiyat shaklidagi G'azalkent Oyna qo'shma korxonasi",
+  "sector": ""
+ },
+ "OGPT": {
+  "id": 579,
+  "name": "Guliston paxta tozalash",
+  "sector": ""
+ },
+ "OGPTP": {
+  "id": 639,
+  "name": "Guliston paxta tozalash",
+  "sector": ""
+ },
+ "OGPZ": {
+  "id": 637,
+  "name": "G'ijduvon paxta tozalash",
+  "sector": ""
+ },
+ "OGRT": {
+  "id": 553,
+  "name": "Granit",
+  "sector": ""
+ },
+ "OGVM": {
+  "id": 638,
+  "name": "Gazavtomatika",
+  "sector": ""
+ },
  "OHDN": {
   "id": 85,
   "name": "Ohangaron don",
   "sector": "Qishloq xo`jaligi"
+ },
+ "OHETP": {
+  "id": 453,
+  "name": "Hududiy elektr tarmoqlari",
+  "sector": ""
+ },
+ "OHIN": {
+  "id": 483,
+  "name": "Hamroh invest",
+  "sector": ""
+ },
+ "OHMCP": {
+  "id": 526,
+  "name": "HUMANS COMPANIES Joint Stock Company",
+  "sector": "Aloqa va AT"
+ },
+ "OHMS": {
+  "id": 462,
+  "name": "HUMO SUGURTA",
+  "sector": ""
+ },
+ "OHPV": {
+  "id": 464,
+  "name": "Halq parvarlik",
+  "sector": ""
+ },
+ "OHUS": {
+  "id": 446,
+  "name": "HAZORASP UNIVERSAL SAVDO KOMPLEKSI AKSIYADORLIK JAMIYATI",
+  "sector": ""
+ },
+ "OJDS": {
+  "id": 452,
+  "name": "JIZZAXDONMAHSULOTLARI",
+  "sector": ""
+ },
+ "OJET": {
+  "id": 642,
+  "name": "Juma elevatori",
+  "sector": ""
+ },
+ "OJKH": {
+  "id": 484,
+  "name": "Jizzaxagrokimyohimoya",
+  "sector": ""
+ },
+ "OJMS": {
+  "id": 415,
+  "name": "Jahon ixtisoslashtirilgan aralash mollari savdo kompleksi",
+  "sector": ""
+ },
+ "OJPR": {
+  "id": 409,
+  "name": "Jondor paxta tozalash",
+  "sector": ""
+ },
+ "OKBL": {
+  "id": 471,
+  "name": "UZKABEL aksiyadorlik jamiyati qo'shma korxonasi",
+  "sector": ""
+ },
+ "OKGM": {
+  "id": 645,
+  "name": "Kogondonmahsulotlari",
+  "sector": ""
+ },
+ "OKPS": {
+  "id": 658,
+  "name": "O'zkimyopolimersavdo ulgurji savdo vositachilik firmasi",
+  "sector": ""
+ },
+ "OKSZ": {
+  "id": 443,
+  "name": "Olmazor kichik sanoat zonasi",
+  "sector": ""
  },
  "OKUM": {
   "id": 57,
   "name": "Qo'qon mexanika zavodi AJ",
   "sector": "Sanoat"
  },
+ "OKYE": {
+  "id": 485,
+  "name": "Koson yog'-ekstraksiya",
+  "sector": ""
+ },
  "OKYM": {
   "id": 110,
   "name": "Kattaqo'rg'on yog'-moy AJ",
+  "sector": "Boshqalar"
+ },
+ "OKYZ": {
+  "id": 411,
+  "name": "Kogon yog'-ekstraksiya zavodi",
+  "sector": ""
+ },
+ "OLCZ": {
+  "id": 663,
+  "name": "Olchazor aziya",
+  "sector": ""
+ },
+ "OLMF": {
+  "id": 489,
+  "name": "OLIM-F",
+  "sector": ""
+ },
+ "OMBS": {
+  "id": 473,
+  "name": "4-sonli montaj boshqarmasi",
+  "sector": ""
+ },
+ "OMBZ": {
+  "id": 472,
+  "name": "Farg'ona markaziy dehqon bozori",
   "sector": "Boshqalar"
  },
  "OMIQ": {
@@ -304,20 +679,65 @@
   "name": "Muborak neft gaz montaj",
   "sector": "Boshqalar"
  },
+ "OMNT": {
+  "id": 650,
+  "name": "Muborakneftgaztrans",
+  "sector": ""
+ },
+ "OMPH": {
+  "id": 487,
+  "name": "Mitan paxta tozalash",
+  "sector": ""
+ },
+ "OMSB": {
+  "id": 488,
+  "name": "Mulk-Sarmoya Brokerlik Uyi",
+  "sector": ""
+ },
  "OMTQ": {
   "id": 50,
   "name": "Matbuot tarqatuvchi",
   "sector": "Boshqalar"
+ },
+ "OMZU": {
+  "id": 486,
+  "name": "Mirzo Ulug'bek IF",
+  "sector": "Boshqalar"
+ },
+ "ONCB": {
+  "id": 653,
+  "name": "Namangan chorsu dehqon universal bozori",
+  "sector": ""
+ },
+ "ONDR": {
+  "id": 655,
+  "name": "Navoiydonmahsulotlari",
+  "sector": ""
  },
  "ONGD": {
   "id": 23,
   "name": "Namangan dori-darmon",
   "sector": "Boshqalar"
  },
+ "ONGQ": {
+  "id": 540,
+  "name": "NEFTGAZTADQIQOT",
+  "sector": "Energetika"
+ },
  "ONGT": {
   "id": 2,
   "name": "Neft va gaz ishlab chiqarishni ta'mirlash AJ",
   "sector": "Energetika"
+ },
+ "ONKM": {
+  "id": 652,
+  "name": "Namangan agrokimyohimoya hududiy",
+  "sector": ""
+ },
+ "ONQT": {
+  "id": 660,
+  "name": "O'zneftgazquduqta'mirlash",
+  "sector": ""
  },
  "ONVK": {
   "id": 56,
@@ -339,15 +759,115 @@
   "name": "Ohangaronshifer AJ",
   "sector": "Boshqalar"
  },
+ "OOQM": {
+  "id": 548,
+  "name": "OQ OLTIN DON MAHSULOTLARI",
+  "sector": ""
+ },
+ "OOTD": {
+  "id": 555,
+  "name": "Oqtosh-don",
+  "sector": ""
+ },
+ "OPDK": {
+  "id": 670,
+  "name": "Pod'emnik",
+  "sector": ""
+ },
+ "OPDM": {
+  "id": 671,
+  "name": "Popdonmahsulot",
+  "sector": ""
+ },
+ "OPDP": {
+  "id": 667,
+  "name": "Paxtaobod paxta tozalash",
+  "sector": ""
+ },
+ "OPPH": {
+  "id": 585,
+  "name": "Paxtakor paxta tozalash",
+  "sector": ""
+ },
+ "OPPZ": {
+  "id": 668,
+  "name": "Peshku paxta tozalash",
+  "sector": ""
+ },
+ "OPPZP": {
+  "id": 669,
+  "name": "Peshku paxta tozalash",
+  "sector": ""
+ },
+ "OQAH": {
+  "id": 684,
+  "name": "Qoraqalpoq agrokimyohimoya hududiy",
+  "sector": ""
+ },
+ "OQDL": {
+  "id": 678,
+  "name": "Qo'qon don mahsulotlari",
+  "sector": ""
+ },
+ "OQDX": {
+  "id": 679,
+  "name": "Qo'rg'ontepa don maxsulotlari",
+  "sector": ""
+ },
+ "OQIZ": {
+  "id": 677,
+  "name": "Qiziltepa paxta tozalash",
+  "sector": ""
+ },
+ "OQKH": {
+  "id": 563,
+  "name": "Qashqadaryo viloyat Agrokimyohimoya hududiy",
+  "sector": ""
+ },
  "OQNF": {
   "id": 96,
   "name": "Qo'qon neftgaz parmalash ishlari",
   "sector": "Boshqalar"
  },
+ "OQNS": {
+  "id": 492,
+  "name": "Qashqadaryoneftgazsanoatqurilish",
+  "sector": ""
+ },
  "OQPI": {
   "id": 89,
   "name": "Qashqadaryo parmalash ishlari",
   "sector": "Sanoat"
+ },
+ "OQPT": {
+  "id": 682,
+  "name": "Qorako'l paxta tozalash",
+  "sector": ""
+ },
+ "OQPZ": {
+  "id": 688,
+  "name": "Quva paxta tozalash",
+  "sector": ""
+ },
+ "OQQT": {
+  "id": 675,
+  "name": "Qashqadaryo neft-gaz qurilish va ta'mirlash",
+  "sector": ""
+ },
+ "OQSK": {
+  "id": 674,
+  "name": "Qarshi Markaziy Buyum savdo kompleksi",
+  "sector": ""
+ },
+ "OQUZ": {
+  "id": 681,
+  "name": "Qonirat un zavodi",
+  "sector": ""
+ },
+ "ORAB": {
+  "id": 689,
+  "name": "Respublika ko'p tarmoqli agrosanoat birjasi",
+  "sector": ""
  },
  "ORFI": {
   "id": 49,
@@ -359,20 +879,230 @@
   "name": "Orient Finans XATB",
   "sector": "Moliyaviy xizmatlar"
  },
+ "ORPL": {
+  "id": 551,
+  "name": "Romitan paxta tozalash",
+  "sector": ""
+ },
+ "ORPLP": {
+  "id": 691,
+  "name": "Romitan paxta tozalash",
+  "sector": ""
+ },
+ "OSAN": {
+  "id": 469,
+  "name": "Sarbon-Neftegaz",
+  "sector": ""
+ },
+ "OSAR": {
+  "id": 701,
+  "name": "Shaxrixon-Avto Ravon",
+  "sector": ""
+ },
  "OSBM": {
   "id": 63,
   "name": "Chimbay may AJ",
   "sector": "Sanoat"
+ },
+ "OSDD": {
+  "id": 493,
+  "name": "Samarqand dori-darmon",
+  "sector": ""
+ },
+ "OSDP": {
+  "id": 696,
+  "name": "Sardoba paxta tozalash",
+  "sector": ""
+ },
+ "OSEG": {
+  "id": 697,
+  "name": "Savdoenergo",
+  "sector": ""
+ },
+ "OSEP": {
+  "id": 408,
+  "name": "SAESP AJ",
+  "sector": ""
+ },
+ "OSHQ": {
+  "id": 700,
+  "name": "Sharq nashriyot-matbaa aksiyadorlik kompaniyasi",
+  "sector": ""
+ },
+ "OSKH": {
+  "id": 495,
+  "name": "Sirdaryo Agrokimyohimoya",
+  "sector": ""
+ },
+ "OSMG": {
+  "id": 705,
+  "name": "Simurg",
+  "sector": ""
+ },
+ "OSNE": {
+  "id": 442,
+  "name": "Uzsanoateksport",
+  "sector": ""
+ },
+ "OSPX": {
+  "id": 702,
+  "name": "Shofirkon paxta tozalash",
+  "sector": ""
+ },
+ "OSPXP": {
+  "id": 703,
+  "name": "Shofirkon paxta tozalash",
+  "sector": ""
+ },
+ "OSQD": {
+  "id": 694,
+  "name": "Samarqanddonmahsulotlari",
+  "sector": ""
+ },
+ "OSRD": {
+  "id": 704,
+  "name": "Shohrud",
+  "sector": ""
+ },
+ "OSVD": {
+  "id": 494,
+  "name": "Shovot don mahsulotlari",
+  "sector": ""
+ },
+ "OSZQ": {
+  "id": 496,
+  "name": "Surhonoziqovqatsanoati",
+  "sector": ""
+ },
+ "OTBZ": {
+  "id": 427,
+  "name": "1-Temir beton mahsulotlari zavodi",
+  "sector": ""
+ },
+ "OTDD": {
+  "id": 498,
+  "name": "Toshkent viloyati DORI-DARMON aksiyadorlik jamiyati",
+  "sector": ""
+ },
+ "OTDH": {
+  "id": 709,
+  "name": "Tahiatosh don mahsulotlari",
+  "sector": ""
+ },
+ "OTDM": {
+  "id": 512,
+  "name": "TDM",
+  "sector": ""
+ },
+ "OTDMP": {
+  "id": 735,
+  "name": "TDM",
+  "sector": ""
+ },
+ "OTKH": {
+  "id": 711,
+  "name": "Toshkent agrokimyohimoya hududiy",
+  "sector": ""
+ },
+ "OTKN": {
+  "id": 500,
+  "name": "Turkiston Invest aksiyadorlik jamiyati",
+  "sector": ""
+ },
+ "OTKS": {
+  "id": 501,
+  "name": "Turkiston Xususiy aksiyadorlik tijorat banki",
+  "sector": ""
  },
  "OTNGK": {
   "id": 30,
   "name": "Toshneftegazqurilish",
   "sector": "Boshqalar"
  },
+ "OTOS": {
+  "id": 710,
+  "name": "Toshkent - Osiyo",
+  "sector": ""
+ },
+ "OTQN": {
+  "id": 662,
+  "name": "O'ztashqineftgaz",
+  "sector": ""
+ },
+ "OTRD": {
+  "id": 584,
+  "name": "Uztrade",
+  "sector": "Energetika"
+ },
+ "OTRT": {
+  "id": 583,
+  "name": "TREST-12",
+  "sector": ""
+ },
+ "OTSD": {
+  "id": 497,
+  "name": "Toshkent shahar dori-darmon",
+  "sector": ""
+ },
+ "OTUM": {
+  "id": 713,
+  "name": "Toshkent univermagi",
+  "sector": ""
+ },
+ "OTVK": {
+  "id": 406,
+  "name": "ChEII Toshkentvino kombinati AJ",
+  "sector": ""
+ },
+ "OTYL": {
+  "id": 414,
+  "name": "O'ztemiryo'lyo'lovchi",
+  "sector": ""
+ },
+ "OTYV": {
+  "id": 499,
+  "name": "Toshkent yo'lovchi vagonlarini qurish va ta'mirlash zavodi",
+  "sector": ""
+ },
+ "OUAW": {
+  "id": 508,
+  "name": "Uzbekistan Airways AJ",
+  "sector": "Boshqalar"
+ },
+ "OUDM": {
+  "id": 720,
+  "name": "Uchqo'rg'on don mahsulotlari",
+  "sector": ""
+ },
+ "OUIP": {
+  "id": 490,
+  "name": "O'zinterimpeks Tashqi savdo kompaniyasi",
+  "sector": ""
+ },
+ "OUMB": {
+  "id": 502,
+  "name": "Urganch markaziy dehqon bozori aksiyadorlik jamiyati",
+  "sector": ""
+ },
+ "OUMI": {
+  "id": 491,
+  "name": "O'zmarkazimpeks",
+  "sector": ""
+ },
+ "OUQY": {
+  "id": 721,
+  "name": "Uchqo'rg'on-yog'",
+  "sector": ""
+ },
  "OUSA": {
   "id": 53,
   "name": "O'zbekiston shampani AJ",
   "sector": "Sanoat"
+ },
+ "OUST": {
+  "id": 511,
+  "name": "Universal Sug'urta",
+  "sector": ""
  },
  "OUYM": {
   "id": 12,
@@ -389,6 +1119,56 @@
   "name": "O'zagrosug'urta AJ",
   "sector": "Sug'urta sohasi"
  },
+ "OXDL": {
+  "id": 412,
+  "name": "Xonqa don maxsulotlari",
+  "sector": ""
+ },
+ "OXDM": {
+  "id": 728,
+  "name": "Xovos don mahsulotlari",
+  "sector": ""
+ },
+ "OXDS": {
+  "id": 726,
+  "name": "Xorazmdonmaxsulotlari",
+  "sector": ""
+ },
+ "OXPP": {
+  "id": 725,
+  "name": "Xodjeyli paxta tozalash",
+  "sector": ""
+ },
+ "OXPZ": {
+  "id": 724,
+  "name": "Xo'jaobod paxta tozalash",
+  "sector": ""
+ },
+ "OXUK": {
+  "id": 503,
+  "name": "Xiva universal savdo kompleksi aksiyadorlik jamiyati",
+  "sector": ""
+ },
+ "OXVK": {
+  "id": 729,
+  "name": "Xovrenko nomidagi Samarqand vino kombinati",
+  "sector": ""
+ },
+ "OYBZ": {
+  "id": 455,
+  "name": "Yangi bozor dehqon bozori",
+  "sector": ""
+ },
+ "OYGR": {
+  "id": 612,
+  "name": "Beruniy Yog'gar",
+  "sector": ""
+ },
+ "OYGS": {
+  "id": 441,
+  "name": "Yuggazstroy",
+  "sector": ""
+ },
  "OYGY": {
   "id": 64,
   "name": "Yangiyo'l yog'-moy AJ",
@@ -398,6 +1178,21 @@
   "id": 7,
   "name": "Yangiyo'l yog'-moy AJ",
   "sector": "Sanoat"
+ },
+ "OYSL": {
+  "id": 574,
+  "name": "Yoshlar teleradiokanali AJ",
+  "sector": ""
+ },
+ "OZER": {
+  "id": 731,
+  "name": "Zarbdor elevatori",
+  "sector": ""
+ },
+ "OZNG": {
+  "id": 659,
+  "name": "O'zlitineftgaz",
+  "sector": ""
  },
  "PLST": {
   "id": 460,
@@ -423,6 +1218,11 @@
   "id": 3,
   "name": "O'zsanoatqurilishbank",
   "sector": "Moliyaviy xizmatlar"
+ },
+ "SRVI": {
+  "id": 706,
+  "name": "Sirdaryo vino",
+  "sector": ""
  },
  "SUPI": {
   "id": 72,
@@ -468,6 +1268,16 @@
   "id": 45,
   "name": "Trastbank XAB",
   "sector": "Moliyaviy xizmatlar"
+ },
+ "TYMK": {
+  "id": 714,
+  "name": "Toshkent yog'-moy kombinati",
+  "sector": ""
+ },
+ "TYMKP": {
+  "id": 715,
+  "name": "Toshkent yog'-moy kombinati",
+  "sector": ""
  },
  "UGSR": {
   "id": 17,
@@ -539,6 +1349,16 @@
   "name": "O'ztransgaz AJ",
   "sector": "Energetika"
  },
+ "UTYK": {
+  "id": 404,
+  "name": "O'ZTEMIRYO'LKONTEYNER",
+  "sector": "Sanoat"
+ },
+ "UVCM": {
+  "id": 405,
+  "name": "O’zikkilamchiranglimetall",
+  "sector": ""
+ },
  "UVGT": {
   "id": 165,
   "name": "O'ZVAGONTA'MIR",
@@ -609,6 +1429,11 @@
   "name": "O'zmetkombinat AJ",
   "sector": "Sanoat"
  },
+ "UZML": {
+  "id": 457,
+  "name": "UzMED-lizing",
+  "sector": ""
+ },
  "UZMT": {
   "id": 77,
   "name": "UzAuto Motors AJ",
@@ -633,6 +1458,11 @@
   "id": 112,
   "name": "O'zpartamponaj",
   "sector": "Sanoat"
+ },
+ "UZPT": {
+  "id": 468,
+  "name": "Uzparta'minot",
+  "sector": ""
  },
  "UZTL": {
   "id": 21,
@@ -659,10 +1489,12 @@
   "name": "XTTB AJ",
   "sector": "Aloqa va AT"
  },
+ "YRFS": {
+  "id": 407,
+  "name": "Yo'lreftrans",
+  "sector": ""
+ },
  "_scan": {
-  "date": "2026-12-22",
-  "missing": [
-   "NGQS"
-  ]
+  "full": "2026-12-23"
  }
 }
