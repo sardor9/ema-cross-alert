@@ -7,7 +7,7 @@ Ishlatish:
     python ema_cross_alert.py --inspect KVTS     # bitta aksiyani tekshirish
     python ema_cross_alert.py --once             # bir marta tekshiradi (GitHub Actions)
 """
-import argparse, datetime, json, os, sys, time
+import argparse, datetime, json, os, re, sys, time
 import requests
 
 # ---------------- SOZLAMALAR ----------------
@@ -19,7 +19,8 @@ TICKERS = [
     "AGBA", "TRSB", "UZAL", "UPOS", "QATT", "QZSM", "BECM", "TMYS",
     "ALSM", "UZIR", "MCBA", "UZIRP", "MCBAP", "BNGPP", "NGQS", "UVGT",
     "AGBAP", "OHDN", "UTGAP", "DORI", "GRBK", "AGMKP",
-]   # faqat aksiyalar (obligatsiyalarsiz)
+]   # asosiy ro'yxat; GoInvest'dan topilgan boshqa aksiyalar avtomatik qo'shiladi
+MAX_AGE = 10                         # oxirgi savdo shundan eski bo'lsa (kun), signal yuborilmaydi
 SHORT, LONG = 9, 26                  # EMA Cross sozlamasi
 LIMIT = 350                          # nechta kunlik sham olinadi
 SERIES_N = 120                       # veb-grafik uchun oxirgi shamlar soni
@@ -30,7 +31,7 @@ OVERRIDES_FILE = "ticker_overrides.json"  # qo'lda ID: {"UZINP": 57}
 DATA_FILE = "docs/data.json"         # veb-sahifa o'qiydigan fayl
 SUB_FILE = "subscribers.json"        # botga Start bosganlar: {"offset": N, "chats": [id, ...]}
 API = "https://api.goinvest.uz/api"
-MAX_ID = 800
+MAX_ID = 1000
 PAUSE = 0.7
 TRIES = 4
 DASH_URL = os.getenv("DASH_URL", "https://sardor9.github.io/ema-cross-alert/")   # dashboard manzili
@@ -72,13 +73,13 @@ def save_json(path, data, **kw):
         json.dump(data, f, ensure_ascii=False, sort_keys=True, **kw)
 
 
-def discover_ids(wanted, meta):
+def discover_ids(wanted, meta, full=False):
     """Stock/{id}/ ni aylanib, tiker -> {id, name, sector} jadvalini to'ldiradi."""
     missing = set(wanted) - set(meta)
     known = {v["id"] for v in meta.values() if isinstance(v, dict) and "id" in v}
     misses, stats, last_ok = 0, {}, 0
     for i in range(1, MAX_ID + 1):
-        if not missing:
+        if not missing and not full:
             break
         if i in known:
             misses = 0
@@ -101,7 +102,7 @@ def discover_ids(wanted, meta):
             time.sleep(0.2)
             if code == 404:
                 misses += 1
-                if misses >= 150 and i > 100:       # ketma-ket 150 ta bo'sh ID — tugadi
+                if not full and misses >= 150 and i > 100:       # ketma-ket 150 ta bo'sh ID — tugadi
                     break
             continue
         try:
@@ -123,6 +124,14 @@ def discover_ids(wanted, meta):
     return meta
 
 
+def all_tickers(meta):
+    """Asosiy ro'yxat + GoInvest'dan topilgan barcha aksiyalar (obligatsiyalarsiz)."""
+    extra = [t for t, v in meta.items()
+             if t not in TICKERS and re.fullmatch(r"[A-Z]{4,5}", t)
+             and "obligat" not in v.get("name", "").lower()]
+    return TICKERS + sorted(extra)
+
+
 def apply_overrides(meta):
     """ticker_overrides.json dagi qo'lda berilgan ID'larni qo'shadi."""
     for t, i in load_json(OVERRIDES_FILE, {}).items():
@@ -136,6 +145,10 @@ def apply_overrides(meta):
             pass
         meta[t] = {"id": int(i), "name": name, "sector": ""}
     return meta
+
+
+class ShortHistory(Exception):
+    pass
 
 
 def get_rows(stock_id):
@@ -224,7 +237,7 @@ def send_tg(text, ticker=None):
 
 def fresh_signals_text():
     items = load_json(DATA_FILE, {}).get("items", [])
-    fresh = sorted((x for x in items if x.get("cross") and x["ago"] <= 3), key=lambda x: x["ago"])
+    fresh = sorted((x for x in items if x.get("cross") and x["ago"] <= 3 and not x.get("old")), key=lambda x: x["ago"])
     if not fresh:
         return "Hozircha yangi cross yo'q."
     return "Oxirgi signallar:\n" + "\n".join(
@@ -279,10 +292,12 @@ def check_one(t, meta, st, crosses, items):
     rows = get_rows(meta[t]["id"])
     closes = rows
     if len(closes) < LONG + 2:
-        raise ValueError(f"tarix yetarli emas ({len(closes)} sham)")
+        raise ShortHistory(f"tarix yetarli emas ({len(closes)} sham)")
     it = analyze(t, meta[t], rows)
+    age = (datetime.date.today() - datetime.date.fromisoformat(it["date"][:10])).days
+    it["old"] = age > MAX_AGE
     items[t] = it
-    sig = it["cross"] if it["ago"] == 0 else None
+    sig = it["cross"] if it["ago"] == 0 and not it["old"] else None
     key = f"{sig}:{it['date']}"                    # bir xil sham uchun qayta yubormaslik
     if sig and st.get(t) != key:
         arrow = "🟢 YUQORIGA (EMA9 > EMA26)" if sig == "up" else "🔴 PASTGA (EMA9 < EMA26)"
@@ -299,6 +314,9 @@ def run_pass(tickers, meta, st, crosses, items):
         try:
             check_one(t, meta, st, crosses, items)
             streak = 0
+        except ShortHistory as e:
+            streak = 0
+            print(f"{t}: {e}")
         except KeyError as e:
             failed.append(t)
             print(f"{t}: {e}", file=sys.stderr)
@@ -314,10 +332,10 @@ def run_pass(tickers, meta, st, crosses, items):
     return failed
 
 
-def write_data(items, failed):
+def write_data(tickers, items, failed):
     old = {x["t"]: x for x in load_json(DATA_FILE, {}).get("items", [])}
     out = []
-    for t in TICKERS:
+    for t in tickers:
         if t in items:
             out.append(items[t])
         elif t in old:                              # olinmagan tikerning eski ma'lumoti saqlanadi
@@ -333,22 +351,23 @@ def check_all():
     st = load_json(STATE_FILE, {})
     meta = load_json(META_FILE, {})
     meta = {k: v for k, v in meta.items() if isinstance(v, dict)}   # eski formatni tashlab yuboradi
+    scan = meta.pop("_scan", {})
     meta = apply_overrides(meta)
-    missing = sorted(set(TICKERS) - set(meta))
-    scan = meta.get("_scan", {})
     today = datetime.date.today()
     try:
-        age = (today - datetime.date.fromisoformat(scan.get("date", "2000-01-01"))).days
+        age = (today - datetime.date.fromisoformat(scan.get("full", "2000-01-01"))).days
     except ValueError:
         age = 999
-    if missing and (scan.get("missing") != missing or age >= 7):   # topilmaganlar uchun haftasiga bir marta
-        print("Tiker jadvali to'ldirilmoqda…")
-        meta = discover_ids(TICKERS, meta)
-        meta["_scan"] = {"date": today.isoformat(), "missing": sorted(set(TICKERS) - set(meta))}
-    save_json(META_FILE, meta, indent=1)
+    if age >= 7:                                   # yangi aksiyalar uchun haftasiga bir marta
+        print("Barcha ID'lar skanerlanmoqda…")
+        meta = discover_ids(TICKERS, meta, full=True)
+        scan = {"full": today.isoformat()}
+    tickers = all_tickers(meta)
+    print(f"Tekshiriladi: {len(tickers)} ta aksiya")
+    save_json(META_FILE, {**meta, "_scan": scan}, indent=1)
     crosses, items = [], {}
-    failed = run_pass(TICKERS, meta, st, crosses, items)
-    if failed and len(failed) < len(TICKERS):
+    failed = run_pass(tickers, meta, st, crosses, items)
+    if failed and len(failed) < len(tickers):
         retry = [t for t in failed if t in meta]
         if retry:
             print(f"Qayta urinish: {len(retry)} ta tiker", file=sys.stderr)
@@ -359,15 +378,18 @@ def check_all():
     send_sum = bool(crosses) or st.get("_summary") != latest or os.getenv("FORCE_SUMMARY") == "1"
     st["_summary"] = latest                        # bir kunlik maʼlumot uchun xulosa faqat bir marta yuboriladi
     save_json(STATE_FILE, st)
-    write_data(items, failed)
-    ok = len(TICKERS) - len(failed)
-    summary = f"✅ EMA tekshiruvi tugadi: {ok}/{len(TICKERS)} aksiya tekshirildi."
+    write_data(tickers, items, failed)
+    ok = len(items)
+    summary = f"✅ EMA tekshiruvi tugadi: {ok}/{len(tickers)} aksiya tekshirildi."
     summary += f"\nCross: {', '.join(crosses)}" if crosses else "\nYangi cross yo'q."
+    short = len(tickers) - len(items) - len(failed)
+    if short > 0:
+        summary += f"\nTarixi yetarli emas: {short} ta."
     if failed:
         summary += f"\n⚠️ Olinmadi: {', '.join(failed)}"
     if send_sum:
         send_tg(summary)
-    if len(failed) == len(TICKERS):
+    if len(failed) == len(tickers):
         sys.exit(1)
 
 
